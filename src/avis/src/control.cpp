@@ -110,13 +110,13 @@ private:
 
     void line_callback(const std_msgs::msg::Float32MultiArray::SharedPtr msg)
     {
-        if (msg->data.size() < 3)
+        if (msg->data.size() < 4)
         {
             RCLCPP_WARN(this->get_logger(), "Received line data with less than 3 elements");
             return;
         }
 
-        controller(msg->data[1], msg->data[0], msg->data[2]); // angle, offset, curve
+        controller(msg->data[1], msg->data[0], msg->data[2], msg->data[3]); // angle, offset, curve
     }
 
     void get_speed_callback(const std_msgs::msg::Float32::SharedPtr msg)
@@ -124,7 +124,7 @@ private:
         get_speed_ = msg->data;
     }
 
-    void controller(float angle, float offset, float curve)
+    void controller(float angle, float offset, float curve, float state)
     {
         // float real_speed = get_speed_;
         // real_speed += longitudinal->set_speed(fabs(angle),fabs(offset),fabs(curve), real_speed);
