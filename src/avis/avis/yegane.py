@@ -8,7 +8,7 @@ class LaneDetector:
         self.distance = distance
         self.curve = curve
         self.any_road = False
-
+        self.state = 0.0
     def line_detection(self, warped):
         gray_frame = cv2.cvtColor(warped, cv2.COLOR_BGR2GRAY)
 
@@ -281,5 +281,6 @@ class LaneDetector:
 
         #cv2.imshow("road", road_on_warped)
         cv2.imshow("result", result)
-        return road, distance, degree, curve
+        
+        return road, distance, degree, curve, self.state 
 

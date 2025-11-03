@@ -128,10 +128,10 @@ private:
 
     void controller(float angle, float offset, float curve, float state)
     {
-        float real_speed = get_speed_;
-        real_speed += longitudinal->set_speed(fabs(angle),fabs(offset),fabs(curve), real_speed);
+        // float real_speed = get_speed_;
+        // real_speed += longitudinal->set_speed(fabs(angle),fabs(offset),fabs(curve), real_speed);
 
-        float speed = 2.2f * real_speed + 3.41f;
+        float speed = 2.2f * 40.0f + 3.41f;
         float steering = stan->calculate_steer(offset, angle, get_speed_); // offset angle speed
 
         stan->save_data(angle, offset, curve, get_speed_, steering);
