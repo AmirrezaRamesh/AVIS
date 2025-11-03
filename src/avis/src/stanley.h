@@ -18,6 +18,7 @@ private:
     float limit;
 
     float legal_error;
+    float hard_steer;
     
 
 public:

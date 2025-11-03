@@ -20,6 +20,8 @@ Stanley::Stanley(const float &s, const float &d, const float &ks, const float &l
 
     this->limit = limit;
     this->legal_error = legal_error;
+
+    this->hard_steer = 0.0;
 }
 
 float Stanley::set_limits(float input)

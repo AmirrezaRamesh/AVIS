@@ -128,9 +128,23 @@ private:
     {
         // float real_speed = get_speed_;
         // real_speed += longitudinal->set_speed(fabs(angle),fabs(offset),fabs(curve), real_speed);
-
-        float speed = 2.2f * 40.0f + 3.41f;
-        float steering = stan->calculate_steer(offset, angle, get_speed_); // offset angle speed
+        float speed;
+        float steering;
+        if (state == 0.0)
+        {
+            speed = 2.2f * 40.0f + 3.41f;
+            steering = stan->calculate_steer(offset, angle, get_speed_); // offset angle speed
+        }
+        if (state == 1.0)
+        {
+            speed = 2.2f * 20.0f + 3.41f;
+            steering = -10.0; // offset angle speed
+        }
+        if (state == 2.0)
+        {
+            speed = 2.2f * 0.0f + 3.41f;
+            steering = stan->calculate_steer(offset, angle, get_speed_); // offset angle speed
+        }
 
         stan->save_data(angle, offset, curve, get_speed_, steering);
 
