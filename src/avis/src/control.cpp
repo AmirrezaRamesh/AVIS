@@ -73,7 +73,7 @@ private:
         double k_offset;
         double k_curve;
 
-        this->get_parameter("area_range", area_range_long);  
+        this->get_parameter("area_range", area_range_long);
         this->get_parameter("average_range", average_range);
         this->get_parameter("base_speed", base_speed);
         this->get_parameter("decreasment_speed", decreasment_speed);
@@ -88,11 +88,10 @@ private:
 
         // add k_angle k_offset k_curve
         for (size_t i = 0; i < 10 && i < area_range_long.size(); ++i)
-            area_range[i] = static_cast<int>(area_range_long[i]);  // convert long → int
+            area_range[i] = static_cast<int>(area_range_long[i]); // convert long → int
 
         for (size_t i = 0; i < 5 && i < pid_gains_vec.size(); ++i)
             pid_gains[i] = static_cast<float>(pid_gains_vec[i]);
-
 
         longitudinal = std::make_unique<Longitudinal>(
             area_range,
@@ -102,8 +101,7 @@ private:
             pid_gains,
             static_cast<float>(k_angle),
             static_cast<float>(k_offset),
-            static_cast<float>(k_curve)
-        );
+            static_cast<float>(k_curve));
 
         RCLCPP_INFO(this->get_logger(),
                     "Stanley initialized. Longitudinal initialized.");
