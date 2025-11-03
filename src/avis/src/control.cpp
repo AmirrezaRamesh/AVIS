@@ -73,7 +73,7 @@ private:
         double k_offset;
         double k_curve;
 
-        this->get_parameter("area_range", area_range_long);  
+        this->get_parameter("area_range", area_range_long);
         this->get_parameter("average_range", average_range);
         this->get_parameter("base_speed", base_speed);
         this->get_parameter("decreasment_speed", decreasment_speed);
@@ -88,11 +88,10 @@ private:
 
         // add k_angle k_offset k_curve
         for (size_t i = 0; i < 10 && i < area_range_long.size(); ++i)
-            area_range[i] = static_cast<int>(area_range_long[i]);  // convert long → int
+            area_range[i] = static_cast<int>(area_range_long[i]); // convert long → int
 
         for (size_t i = 0; i < 5 && i < pid_gains_vec.size(); ++i)
             pid_gains[i] = static_cast<float>(pid_gains_vec[i]);
-
 
         longitudinal = std::make_unique<Longitudinal>(
             area_range,
@@ -102,8 +101,7 @@ private:
             pid_gains,
             static_cast<float>(k_angle),
             static_cast<float>(k_offset),
-            static_cast<float>(k_curve)
-        );
+            static_cast<float>(k_curve));
 
         RCLCPP_INFO(this->get_logger(),
                     "Stanley initialized. Longitudinal initialized.");
@@ -128,10 +126,10 @@ private:
 
     void controller(float angle, float offset, float curve)
     {
-        float real_speed = get_speed_;
-        real_speed += longitudinal->set_speed(fabs(angle),fabs(offset),fabs(curve), real_speed);
+        // float real_speed = get_speed_;
+        // real_speed += longitudinal->set_speed(fabs(angle),fabs(offset),fabs(curve), real_speed);
 
-        float speed = 2.2f * real_speed + 3.41f;
+        float speed = 2.2f * 40.0f + 3.41f;
         float steering = stan->calculate_steer(offset, angle, get_speed_); // offset angle speed
 
         stan->save_data(angle, offset, curve, get_speed_, steering);
