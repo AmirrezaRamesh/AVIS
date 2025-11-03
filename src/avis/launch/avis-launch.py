@@ -46,7 +46,7 @@ def generate_launch_description():
                     'k_angle': 10.0,
                     'k_offset': 1.0,
                     'k_curve': 0.1,
-                    'hard_steer' : 15.0
+                    'hard_steer' : -30.0
                 }]
             )]
         ),
