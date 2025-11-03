@@ -26,6 +26,7 @@ public:
         this->declare_parameter<double>("k_angel", 0.0);
         this->declare_parameter<double>("k_offset", 0.0);
         this->declare_parameter<double>("k_curve", 0.0);
+        this->delcare_parameter<double>("hard_steer", 0.0);
 
         // ######## ROS config ########
         subscription_line_ = this->create_subscription<std_msgs::msg::Float32MultiArray>(
@@ -72,7 +73,7 @@ private:
         double k_angle;
         double k_offset;
         double k_curve;
-
+        double hard_steer;
         this->get_parameter("area_range", area_range_long);
         this->get_parameter("average_range", average_range);
         this->get_parameter("base_speed", base_speed);
@@ -81,7 +82,9 @@ private:
         this->get_parameter("k_angel", k_angle);
         this->get_parameter("k_offset", k_offset);
         this->get_parameter("k_curve", k_curve);
+        this->get_parameter("hard_steer", hard_steer);
 
+        steer_hard_ = hard_steer;
         // Convert to fixed-size arrays
         int area_range[10] = {0};
         float pid_gains[5] = {0.0f};
@@ -149,6 +152,7 @@ private:
     std::unique_ptr<Longitudinal> longitudinal;
 
     float get_speed_ = 0.0;
+    float steer_hard_ = 0.0
 };
 
 int main(int argc, char *argv[])
