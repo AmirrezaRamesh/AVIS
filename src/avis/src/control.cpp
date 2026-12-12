@@ -26,7 +26,7 @@ public:
         this->declare_parameter<double>("k_angel", 0.0);
         this->declare_parameter<double>("k_offset", 0.0);
         this->declare_parameter<double>("k_curve", 0.0);
-        this->delcare_parameter<double>("hard_steer", 0.0);
+        this->declare_parameter<double>("hard_steer", 0.0);
 
         // ######## ROS config ########
         subscription_line_ = this->create_subscription<std_msgs::msg::Float32MultiArray>(
@@ -37,6 +37,9 @@ public:
             "/speed", 10,
             std::bind(&ControlNode::get_speed_callback, this, std::placeholders::_1));
 
+        subscription_get_speed_ = this->create_subscription<std_msgs::msg::Float32>(
+            "/speed", 10,
+            std::bind(&ControlNode::get_distance_callback, this, std::placeholders::_1));
         publisher_ = this->create_publisher<std_msgs::msg::Float32MultiArray>(
             "/actuate", 10);
 
@@ -110,7 +113,11 @@ private:
                     "Stanley initialized. Longitudinal initialized.");
         init_timer_->cancel();
     }
-
+    void get_distance_callback(const std_msgs::msg::Float32MultiArray msg)
+    {
+        right_sensor = msg->data[2];
+    }
+    
     void line_callback(const std_msgs::msg::Float32MultiArray::SharedPtr msg)
     {
         if (msg->data.size() < 4)
@@ -141,8 +148,9 @@ private:
         }
         if (state == 1.0)
         {
-            speed = 2.2f * 10.0f + 3.41f;
+            speed = 2.2f * 7.0f + 3.41f;
             steering = steer_hard_;
+            steer_hard_ +=0.2;
         }
         if (state == 2.0)
         {
@@ -167,7 +175,8 @@ private:
     std::unique_ptr<Longitudinal> longitudinal;
 
     float get_speed_ = 0.0;
-    float steer_hard_ = 0.0
+    float steer_hard_ = 0.0;
+    float right_sensor = 0.0;
 };
 
 int main(int argc, char *argv[])

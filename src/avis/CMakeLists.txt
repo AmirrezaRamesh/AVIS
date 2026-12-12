@@ -15,18 +15,18 @@ find_package(std_msgs REQUIRED)
 include_directories(include)
 
 
-add_executable(control 
-              src/control.cpp
-              src/stanley.cpp
-              src/longitudinal.cpp
-              src/pid.cpp)
+# add_executable(control 
+#               src/control.cpp
+#               src/stanley.cpp
+#               src/longitudinal.cpp
+#               src/pid.cpp)
               
-ament_target_dependencies(control rclcpp std_msgs)
+# ament_target_dependencies(control rclcpp std_msgs)
 
-install(TARGETS
-  control
-  DESTINATION lib/${PROJECT_NAME}
-)
+# install(TARGETS
+#   control
+#   DESTINATION lib/${PROJECT_NAME}
+# )
 
 ament_python_install_package(${PROJECT_NAME})
 

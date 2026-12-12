@@ -14,7 +14,7 @@ class CarPublisher(Node):
     def __init__(self):
         super().__init__('car_publisher_node')
 
-        # self.sensor_pub = self.create_publisher(Float32MultiArray, '/distance', 10)
+        self.sensor_pub = self.create_publisher(Float32MultiArray, '/distance', 10)
         self.camera_pub = self.create_publisher(Image, '/camera', 10)
         self.create_subscription(Float32MultiArray, '/actuate', self.actuate_callback, 10)
         self.speed_pub = self.create_publisher(Float32, '/speed', 10)
@@ -50,15 +50,15 @@ class CarPublisher(Node):
 
         try:
             self.car.getData()
-            # sensors = self.car.getSensors()  # [Left, Middle, Right]
-            # self.car.setSensorAngle(40)
+            sensors = self.car.getSensors()  # [Left, Middle, Right]
+            self.car.setSensorAngle(40)
             self.current_speed = self.car.getSpeed()
             msg_speed = Float32()
             msg_speed.data = float(self.current_speed)
             self.speed_pub.publish(msg_speed)
             # Publish sensor data
-            # sensor_msg = Float32MultiArray(data=[float(s) for s in sensors])
-            # self.sensor_pub.publish(sensor_msg)
+            sensor_msg = Float32MultiArray(data=[float(s) for s in sensors])
+            self.sensor_pub.publish(sensor_msg)
 
             image = self.car.getImage()
             if image is not None and image.size != 0:
