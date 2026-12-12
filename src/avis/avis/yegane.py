@@ -248,8 +248,8 @@ class LaneDetector:
 
         width, height = frame.shape[1], frame.shape[0]
 
-        src_points = np.array([[100, 50], [400, 50], [500, 190], [0, 190]], dtype="float32")
-        dst_points = np.array([[0, 50], [500, 50], [500, 190], [0, 190]], dtype="float32")
+        src_points = np.array([[130, 50], [370, 50], [475, 190], [25, 190]], dtype="float32")
+        dst_points = np.array([[0, 0], [500, 0], [500, 200], [0, 200]], dtype="float32")
 
         matrix = cv2.getPerspectiveTransform(src_points, dst_points)
         warped = cv2.warpPerspective(frame, matrix, (width, height))
